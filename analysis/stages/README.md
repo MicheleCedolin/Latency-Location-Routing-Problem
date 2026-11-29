@@ -30,7 +30,7 @@ Self-test of the script on synthetic archives: `python3 -I analysis/stages/test_
   one-sided signed-rank tests on the 57 instance gaps (normal approximation; zero differences are dropped); the instance gap is the mean of the 30 run gaps. The pilot instance P121122-20, on which the depot
   mechanism was chosen, stays in every criterion (as pre-registered); the analysis is repeated without it as a robustness check.
 * **Descriptive** (never replaces a criterion): table by size class and by family, hits (best of 30 <= BKS + 0.005), comparison with the published RLHEA values (hardware not normalised), instance-level and
-  same-seed counts of better / worse / equal, instance-bootstrap 95 % intervals (10000 resamples, fixed seed), anytime values at multiples of b = max(5, 0.3 n) s and at the RLHEA run time, the log of the
+  same-seed counts of better / worse / equal, instance-bootstrap 95 % intervals (10000 resamples, fixed seed), anytime values at multiples of b = max(5, 0.3 n) s and at the RLHEA run time, the mean-gap curve of the final method `B1` as a share of the budget (the curve of the manuscript figure: 10, 20, 33, 50, 75, 100 %, the end of the main loop and the final value; 57 instances and the 18 with n = 200), its position at the RLHEA run time, the log of the
   set-partitioning step of `B1` (`pool.csv`), and, for an instance that stage 3 harms, the rank of its published depot set in the p-median ranking (`bks/reference/`).
 
 ## Verdicts (from `reference/stages_summary.md`)
@@ -54,6 +54,8 @@ Whole chain: 0.595 -> 0.290 -> 0.112 % mean gap; hits 28 -> 30 -> 44 of 57; mean
   per-instance table; the archives give the same value for V1 and B1 in all 30 runs on five instances (among them P113212-10 and P113222-20, which the first analysis counted as +0.0003 worse), so those are equal here.
   The verdict does not change. The steps ext10 -> V1 (47 / 5 / 5, p = 1.3e-8) and ext10 -> B1 (51 / 2 / 4, p = 3.9e-10) agree with the first analysis.
 * The bootstrap endpoints depend on the resampling; with the fixed seed of the script the interval of the step ext10 -> V1 is -0.477 ... -0.160 (first analysis: -0.472 ... -0.162).
+* The curve of the final method: the point at 100 % is the incumbent at exactly 3n CPU seconds (0.129 %, n = 200: 0.300 %); the value before the closing set-partitioning call is 0.138 % (0.310 %) and the final value of the run 0.112 % (0.254 %).
+  At the RLHEA run time the mean of `B1` is at or below the RLHEA average within 0.005 points on 14 of the 57 instances (none better by more than 0.005) and within 0.01 points on 17.
 * The anytime point 10b is the final value of the run for every arm (the CPU limit is checked at the end of an iteration, so the last iteration, and for `B1` the last set-partitioning call, end a little after 10b).
   For `ext10` and `V1` this gives 0.595 and 0.290 %, the class-table values; evaluating the traces strictly at 10b gives 0.598 and 0.291 %.
 

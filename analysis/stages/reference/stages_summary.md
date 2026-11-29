@@ -73,6 +73,20 @@ Without the pilot instance P121122-20 (56 instances): 0.281 -> 0.111, p = 2.7e-1
 
 Runs without a trace point yet at an evaluation time (left out of that mean): none.  The trace of B1 includes the improvements accepted by the set-partitioning step. Zou T_avg is the published average run time of RLHEA on another machine. A point at or beyond the run limit (10b, and Zou T_avg when it is longer than the limit) is the final value of the run.
 
+## Final method B1: mean gap (%) of the incumbent as a share of the budget 3n s (the curve of the manuscript)
+| point | 57 instances n >= 100 | 18 instances n = 200 |
+|---|---|---|
+| 10 % | 0.800 | 1.512 |
+| 20 % | 0.456 | 0.889 |
+| 33 % (n s) | 0.312 | 0.638 |
+| 50 % | 0.237 | 0.493 |
+| 75 % | 0.152 | 0.334 |
+| 100 % (3n s, set-partitioning trace points up to 3n s included) | 0.129 | 0.300 |
+| end of the main loop (best before the closing set-partitioning call) | 0.138 | 0.310 |
+| final value of the run (after the closing call) | 0.112 | 0.254 |
+
+At the average run time of RLHEA the mean objective of B1 is at or below the average of RLHEA (difference of the gaps, unrounded) on 14 of the 57 instances within 0.005 points (0 of them better by more than 0.005) and on 17 within 0.01 points (0 better by more than 0.01).
+
 ## Set-partitioning step of B1 (pool.csv, descriptive)
 Runs with a log: 1710.  Calls per run: mean 6.38.  Set-partitioning CPU per run: mean 4.39 s, median 3.42 s, max 17.76 s (mean share of the CPU limit 1.06 %).  Runs with at least one improving call: 91.9 %.
 | call | calls | proved optimal (complete) | improved the incumbent |

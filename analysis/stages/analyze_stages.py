@@ -352,8 +352,45 @@ def main(argv=None):
         "Zou T_avg is the published average run time of RLHEA on another machine. A point at or beyond the run limit (10b, and Zou T_avg when it is longer than the limit) is the final value of the run." % (", ".join("%s %d" % (k, v) for k, v in sorted(skipped.items())) or "none"))
     add("")
 
-    # ---------- set-partitioning log
+    # ---------- anytime curve of the final method B1 (the figure of the manuscript) and its position at the RLHEA run time
     pool = read_pool(roots["B1"], "B1", insts)
+    last_call = {}
+    for r in pool:
+        k = (r["Instance"], int(r["Seed"]))
+        if k not in last_call or int(r["call"]) > int(last_call[k]["call"]):
+            last_call[k] = r
+    big = [nm for nm in names if size[nm] == 200]
+
+    def mean_gap(sel, value):
+        per = []
+        for nm in sel:
+            g = [(v - man[nm]["bks"]) / man[nm]["bks"] * 100.0 for v in (value(nm, sd) for sd in SEEDS) if v is not None]
+            if g:
+                per.append(mean(g))
+        return mean(per)
+
+    add("## Final method B1: mean gap (%) of the incumbent as a share of the budget 3n s (the curve of the manuscript)")
+    rows = []
+    for lab, fr in (("10 %", 0.1), ("20 %", 0.2), ("33 % (n s)", 1.0 / 3), ("50 %", 0.5), ("75 %", 0.75), ("100 % (3n s, set-partitioning trace points up to 3n s included)", 1.0)):
+        val = (lambda nm, sd, fr=fr: best_at(tr["B1"].get((nm, sd), []), fr * TC * size[nm] / 100.0))
+        rows.append((lab, "%.3f" % mean_gap(names, val), "%.3f" % mean_gap(big, val)))
+    before = (lambda nm, sd: float(last_call[(nm, sd)]["best_before"]) if (nm, sd) in last_call else None)
+    rows.append(("end of the main loop (best before the closing set-partitioning call)", "%.3f" % mean_gap(names, before), "%.3f" % mean_gap(big, before)))
+    final = (lambda nm, sd: best_at(tr["B1"].get((nm, sd), []), float("inf")))
+    rows.append(("final value of the run (after the closing call)", "%.3f" % mean_gap(names, final), "%.3f" % mean_gap(big, final)))
+    L += md_table(["point", "%d instances n >= 100" % len(names), "%d instances n = 200" % len(big)], rows)
+    add("")
+    dd = []
+    for nm in names:
+        t = lit[nm]["time"] if nm in lit else float("nan")
+        t = t if t < max(TMIN, TC * size[nm] / 100.0) - 1e-9 else float("inf")
+        m = mean([best_at(tr["B1"].get((nm, sd), []), t) for sd in SEEDS])
+        dd.append((m - lit[nm]["avg"]) / man[nm]["bks"] * 100.0)
+    add("At the average run time of RLHEA the mean objective of B1 is at or below the average of RLHEA (difference of the gaps, unrounded) on %d of the %d instances within 0.005 points "
+        "(%d of them better by more than 0.005) and on %d within 0.01 points (%d better by more than 0.01)." % (sum(d <= 0.005 for d in dd), len(dd), sum(d < -0.005 for d in dd), sum(d <= 0.01 for d in dd), sum(d < -0.01 for d in dd)))
+    add("")
+
+    # ---------- set-partitioning log
     add("## Set-partitioning step of B1 (pool.csv, descriptive)")
     if pool:
         per_run = defaultdict(list)
