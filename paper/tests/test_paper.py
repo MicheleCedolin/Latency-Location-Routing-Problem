@@ -33,7 +33,7 @@ class Reference(unittest.TestCase):
     def test_overrides_applied(self):
         T = self.T
         self.assertEqual(T.loc["20-5-1b-5", "zou_best"], 608.05)
-        self.assertEqual(T.loc["Ch50-5", "zou_tavg"], 18.6)
+        self.assertEqual(T.loc["Ch50-5", "zou_tavg"], 18.65)
         self.assertEqual(T.loc["50-5-1-5", "zou_tavg"], 15.71)
         ov = pd.read_csv(os.path.join(os.path.dirname(paperlib.__file__), "reference_overrides.csv"))
         for _, o in ov.iterrows():

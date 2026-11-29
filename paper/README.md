@@ -28,9 +28,10 @@ paper/run_all.sh                             # output in /tmp/llrp_paper/out/{da
 * **Per-instance reference table** (`paperlib.reference()`), all from this repository: family, n and best-known value from [`../cpp/manifest.tsv`](../cpp/manifest.tsv);
   best value, average value and average run time of RLHEA (Zou et al. 2024) from [`../bks/literature_results.csv`](../bks/literature_results.csv); the 17 tuning instances from
   [`../cpp/selection/train.txt`](../cpp/selection/train.txt).
-  [`reference_overrides.csv`](reference_overrides.csv) lists the three values for which the tables use a slightly different published figure than the supplement of that table
-  (20-5-1b-5 best 608.05 instead of 608.06, which is the rounded 608.055; Ch50-5 average time 18.6 s instead of 18.7 s; 50-5-1-5 average time 15.71 s instead of 15.7 s).
-  These values were taken from the tables of the manuscript draft; check them against Appendix A of Zou et al. (2024) before submission.
+  [`reference_overrides.csv`](reference_overrides.csv) lists the three values for which the tables use the figure printed in the RLHEA paper (Zou et al. 2024, Appendix A) instead of the rounded figure of the
+  supplement of that table: 20-5-1b-5 best 608.05 (Table A.2; the supplement prints 608.06, the rounded 608.055), Ch50-5 average time 18.65 s (Table A.3; the supplement prints 18.7 s, and the
+  tables print it with one decimal as 18.6), 50-5-1-5 average time 15.71 s (Table A.2; the supplement rounds to 15.7 s). All three were checked against Appendix A of the RLHEA paper;
+  the generated tables do not depend on the second decimal of the Ch50-5 value (`expected/SHA256SUMS` holds for 18.6 and 18.65).
 
 ## Verification
 
